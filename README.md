@@ -1,3 +1,5 @@
+![DSA in C++](docs/showcase/banner.png)
+
 # Data structures and algorithms in C++
 
 My solutions and lecture exercises from the Physics Wallah DSA batch. Each file is a separate exercise. Use the lecture folders to follow a topic or jump into the assignments for practice.

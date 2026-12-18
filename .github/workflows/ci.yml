@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compile and check three independent exercises
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -Wall -Wextra Part_1/Cpp_programing/L_9_functions/pascal_triangle.cpp -o pascal
+          g++ -std=c++17 -Wall -Wextra Part_1/Cpp_programing/L_10_pointers/Sum_of_2_numbers_using_pointers.cpp -o addition
+          g++ -std=c++17 -Wall -Wextra Part_2/Cpp_programing/L_27_recursion_part_1/homework.cpp -o recursion
+          printf '5\n' | ./pascal | grep -Eq '^1 4 6 4 1 *$'
+          printf '7\n-2\n' | ./addition | grep -Eq ' 5$'
+          test "$(printf '3\n' | ./recursion | grep -c 'Good Morning')" = 3
