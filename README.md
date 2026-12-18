@@ -1,4 +1,4 @@
-![DSA in C++](docs/showcase/banner.png)
+![DSA in C++](docs/showcase/banner.jpg)
 
 # Data structures and algorithms in C++
 
