@@ -24,3 +24,7 @@ g++ -std=c++17 Part_1/Cpp_programing/L_9_functions/pascal_triangle.cpp -o pascal
 ```
 
 On Windows, run `.\pascal.exe`. Compile one source file at a time because many exercises define their own `main`.
+
+---
+
+[☕ Buy me a coffee](https://payments.vishant.me/) — Powered by my own self-hosted UPI payment verification system.
